@@ -3,1511 +3,342 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoktifyRamgonj (রকটিফাই রামগঞ্জ) - রক্তদান নেটওয়ার্ক ও জরুরি সেবা</title>
-  <!-- Tailwind CSS -->
+  <title>RoktifyRamgonj — Profile & Tab Update (v2)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Hind Siliguri -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            bengali: ['"Hind Siliguri"', 'sans-serif'],
-          },
-          colors: {
-            crimson: {
-              50: '#FEF2F2',
-              100: '#FEE2E2',
-              500: '#EF4444',
-              600: '#DC2626',
-              700: '#B91C1C',
-              800: '#991B1B',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      font-family: 'Hind Siliguri', sans-serif;
-      background-color: #F8FAFC;
-      color: #1E293B;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    .tab-content.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F1F5F9; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
-  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-
-  <!-- Bilingual Registration Congratulations Modal -->
-  <div id="congrats-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100 relative overflow-hidden">
-      <div class="absolute -top-10 -right-10 w-32 h-32 bg-crimson-50 rounded-full blur-2xl pointer-events-none"></div>
-      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-50 rounded-full blur-2xl pointer-events-none"></div>
-      <div class="relative z-10 space-y-4">
-        <div id="congrats-avatar-wrap" class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-inner overflow-hidden border-2 border-emerald-200">
-          <i class="fa-solid fa-check"></i>
-        </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold">
+          <i class="fa-solid fa-droplet"></i>
+        </span>
         <div>
-          <h3 class="text-2xl font-bold text-slate-900">অভিনন্দন! / Congratulations!</h3>
-          <p id="congrats-donor-name" class="text-lg font-bold text-crimson-600 mt-1"></p>
-          <span id="congrats-donor-blood" class="inline-block mt-1 px-3 py-0.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-200 text-sm font-bold"></span>
-        </div>
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-sm space-y-2 text-slate-700 leading-relaxed">
-          <p><strong>বাংলা:</strong> রকটিফাই রামগঞ্জ পরিবারের সদস্য হওয়ার জন্য আপনাকে আন্তরিক ধন্যবাদ। আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি মূল্যবান প্রাণ!</p>
-          <hr class="border-slate-200" />
-          <p><strong>English:</strong> Thank you for joining the RoktifyRamgonj family! Your one bag of blood can save a precious life.</p>
-        </div>
-        <button onclick="closeCongratsModal()" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow-md shadow-crimson-600/20 transition">
-          ড্যাশবোর্ডে যান / Go to Dashboard
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-800 flex items-center justify-center text-white shadow-md shadow-crimson-600/20">
-            <i class="fa-solid fa-droplet text-lg"></i>
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 leading-tight tracking-tight">Roktify<span class="text-crimson-600">Ramgonj</span></h1>
-            <p id="header-subtitle" class="text-[11px] font-medium text-slate-500 -mt-0.5">রকটিফাই রামগঞ্জ • মানবতার সেবায়</p>
-          </div>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-1">
-          <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-crimson-600 bg-crimson-50 transition">
-            <i class="fa-solid fa-house mr-1.5"></i><span data-i18n="navHome">হোম</span>
-          </button>
-          <button onclick="switchTab('donors')" data-tab="donors" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-            <i class="fa-solid fa-magnifying-glass mr-1.5"></i><span data-i18n="navDonors">রক্তদাতা খুঁজুন</span>
-          </button>
-          <button onclick="switchTab('heritage')" data-tab="heritage" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-            <i class="fa-solid fa-landmark mr-1.5"></i><span data-i18n="navHeritage">রামগঞ্জের ঐতিহ্য</span>
-          </button>
-          <button onclick="switchTab('emergency')" data-tab="emergency" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-            <i class="fa-solid fa-phone-volume mr-1.5"></i><span data-i18n="navEmergency">জরুরি সেবা</span>
-          </button>
-        </nav>
-
-        <!-- Language Toggle & Auth CTA -->
-        <div class="flex items-center gap-2">
-          <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs font-bold">
-            <button id="lang-btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1.5 rounded-lg bg-white text-crimson-600 shadow-sm transition">বাংলা</button>
-            <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">EN</button>
-          </div>
-
-          <button id="header-auth-btn" onclick="switchTab('auth')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold shadow-sm shadow-crimson-600/20 transition flex items-center gap-2">
-            <i class="fa-solid fa-user-plus"></i>
-            <span class="hidden sm:inline" data-i18n="authBtnDesktop">লগইন / নিবন্ধন</span>
-            <span class="sm:hidden" data-i18n="authBtnMobile">লগইন</span>
-          </button>
+          <div class="font-bold text-slate-900 leading-tight">RoktifyRamgonj</div>
+          <div class="text-xs text-slate-500">রক্তটিফাই রামগঞ্জ • মানবতার সেবায়</div>
         </div>
       </div>
+
+      <nav class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <button type="button" data-tab-btn="home" class="tab-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">হোম</button>
+        <button type="button" data-tab-btn="search" class="tab-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">রক্তদাতা খুঁজুন</button>
+        <button type="button" data-tab-btn="heritage" class="tab-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">রামগঞ্জের ঐতিহ্য</button>
+        <button type="button" data-tab-btn="profile" class="tab-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white">প্রোফাইল</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+    <!-- Toast / Status Banner -->
+    <div id="status-toast" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 text-sm font-medium"></div>
 
-    <!-- ==================== HOME TAB ==================== -->
-    <section id="tab-home" class="tab-content active space-y-8">
-      <!-- Hero Section -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-crimson-700 via-crimson-600 to-rose-700 text-white p-6 sm:p-10 lg:p-12 shadow-xl shadow-crimson-900/10">
-        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
-        
-        <div class="relative z-10 max-w-2xl space-y-5">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold border border-white/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="heroBadge">রামগঞ্জ, লক্ষ্মীপুর • সম্পূর্ণ বিনামূল্যে</span>
-          </span>
-          <h2 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-            আপনার এক ব্যাগ রক্ত,<br/>বাঁচাতে পারে একটি প্রাণ।
-          </h2>
-          <p id="hero-desc" class="text-rose-100 text-base sm:text-lg leading-relaxed">
-            রামগঞ্জ উপজেলার সকল স্বেচ্ছাসেবী রক্তদাতা, ঐতিহ্য এবং জরুরি সেবার সমন্বিত ডিজিটাল প্ল্যাটফর্ম <strong>রকটিফাই রামগঞ্জ</strong>। দ্রুত রক্তদাতা খুঁজুন অথবা নিজেই রক্তদাতা হিসেবে নিবন্ধন করুন।
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="switchTab('auth'); showAuthMode('register');" class="px-6 py-3 rounded-xl bg-white text-crimson-700 font-bold hover:bg-rose-50 shadow-lg transition flex items-center gap-2">
-              <i class="fa-solid fa-hand-holding-heart"></i>
-              <span data-i18n="heroCtaReg">রক্তদাতা হিসেবে নিবন্ধন করুন</span>
-            </button>
-            <button onclick="switchTab('donors')" class="px-6 py-3 rounded-xl bg-crimson-800/60 hover:bg-crimson-800/80 border border-white/25 text-white font-semibold transition flex items-center gap-2">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <span data-i18n="heroCtaFind">রক্ত খুঁজুন</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Blood Group Search Bar -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-droplet text-crimson-600"></i>
-            <span data-i18n="quickSearchTitle">দ্রুত রক্তের গ্রুপ দিয়ে খুঁজুন</span>
-          </h3>
-          <span class="text-xs text-slate-500" data-i18n="quickSearchHint">যে কোনো গ্রুপে ক্লিক করুন</span>
-        </div>
-        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
-          <button onclick="quickSearchGroup('A+')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">A+</button>
-          <button onclick="quickSearchGroup('A-')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">A-</button>
-          <button onclick="quickSearchGroup('B+')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">B+</button>
-          <button onclick="quickSearchGroup('B-')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">B-</button>
-          <button onclick="quickSearchGroup('O+')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">O+</button>
-          <button onclick="quickSearchGroup('O-')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">O-</button>
-          <button onclick="quickSearchGroup('AB+')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">AB+</button>
-          <button onclick="quickSearchGroup('AB-')" class="py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 text-crimson-700 font-bold text-base transition">AB-</button>
-        </div>
-      </div>
-
-      <!-- Live Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-2xl shrink-0">
-            <i class="fa-solid fa-users"></i>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500 font-medium" data-i18n="statTotalLabel">মোট নিবন্ধিত রক্তদাতা</p>
-            <p id="stat-total-donors" class="text-3xl font-bold text-slate-900">০</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
-            <i class="fa-solid fa-circle-check"></i>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500 font-medium" data-i18n="statEligibleLabel">এই মুহূর্তে রক্তদানে প্রস্তুত</p>
-            <p id="stat-eligible-donors" class="text-3xl font-bold text-emerald-600">০</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center gap-4 cursor-pointer hover:border-blue-300 transition" onclick="switchTab('emergency')">
-          <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shrink-0">
-            <i class="fa-solid fa-truck-medical"></i>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500 font-medium" data-i18n="statEmergencyLabel">জরুরি হেল্পলাইন ও সেবা</p>
-            <p id="stat-helpline-count" class="text-3xl font-bold text-slate-900">১০+</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Adsterra Native Banner Ad Space -->
-      <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center">
-        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-2">Advertisement • বিজ্ঞাপন</p>
-        <div id="adsterra-native-banner" class="min-h-[90px] flex items-center justify-center text-xs text-slate-400 bg-slate-50 rounded-xl px-4">
-          <!-- Paste your Adsterra Native Banner / Display Banner script code here -->
-          <span>Adsterra Native Banner Ad Space (আপনার Adsterra অ্যাড কোড এখানে বসান)</span>
-        </div>
-      </div>
-
-      <!-- Awareness Note -->
-      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5">
-        <i class="fa-solid fa-shield-heart text-amber-600 text-2xl mt-0.5 shrink-0"></i>
-        <div>
-          <h4 class="font-bold text-amber-900 text-base" data-i18n="awarenessTitle">রক্তদানের জরুরি নিয়মাবলি</h4>
-          <p id="awareness-desc" class="text-sm text-amber-800 mt-1 leading-relaxed">
-            ১৮ থেকে ৬০ বছর বয়সী সুস্থ ব্যক্তি যার ওজন ৪৮ কেজি বা তার বেশি, তিনি প্রতি <strong>৩ মাস (৯০ দিন)</strong> পর পর নিরাপদে রক্ত দিতে পারেন। রক্তদানের আগে ও পরে পর্যাপ্ত বিশুদ্ধ পানি পান করুন। কোনো দালাল বা আর্থিক লেনদেন ছাড়াই রক্তদান নিশ্চিত করুন।
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FIND DONORS TAB ==================== -->
-    <section id="tab-donors" class="tab-content space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900" data-i18n="donorsHeading">রক্তদাতা খুঁজুন</h2>
-          <p class="text-sm text-slate-500 mt-1" data-i18n="donorsSub">রামগঞ্জ উপজেলার ইউনিয়ন ও রক্তের গ্রুপ অনুযায়ী সরাসরি রক্তদাতাদের সাথে যোগাযোগ করুন।</p>
-        </div>
-        <button onclick="switchTab('auth'); showAuthMode('register');" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
-          <i class="fa-solid fa-plus mr-1.5"></i><span data-i18n="becomeDonorBtn">আমিও রক্তদাতা হতে চাই</span>
-        </button>
-      </div>
-
-      <!-- Filters Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="filterBloodLabel">রক্তের গ্রুপ</label>
-          <select id="filter-blood" onchange="renderDonors()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none bg-slate-50">
-            <option value="" data-i18n="optAllGroups">সকল গ্রুপ</option>
-            <option value="A+">A+</option>
-            <option value="A-">A-</option>
-            <option value="B+">B+</option>
-            <option value="B-">B-</option>
-            <option value="O+">O+</option>
-            <option value="O-">O-</option>
-            <option value="AB+">AB+</option>
-            <option value="AB-">AB-</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="filterUnionLabel">ইউনিয়ন / এলাকা</label>
-          <select id="filter-union" onchange="renderDonors()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none bg-slate-50">
-            <option value="" data-i18n="optAllUnions">সকল ইউনিয়ন/এলাকা</option>
-            <option value="রামগঞ্জ পৌরসভা">রামগঞ্জ পৌরসভা / Ramganj Pourashava</option>
-            <option value="ইছাপুর">ইছাপুর / Ichapur</option>
-            <option value="কাঞ্চনপুর">কাঞ্চনপুর / Kanchanpur</option>
-            <option value="চণ্ডীপুর">চণ্ডীপুর / Chandipur</option>
-            <option value="দরবেশপুর">দরবেশপুর / Darbeshpur</option>
-            <option value="নোয়াগাঁও">নোয়াগাঁও / Noagaon</option>
-            <option value="ভাদুর">ভাদুর / Bhadur</option>
-            <option value="ভাটরা">ভাটরা / Bhatra</option>
-            <option value="লামচর">লামচর / Lamchar</option>
-            <option value="করপাড়া">করপাড়া / Karpara</option>
-            <option value="ভোলাকোট">ভোলাকোট / Bholakot</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="filterStatusLabel">অবস্থা (Status)</label>
-          <select id="filter-status" onchange="renderDonors()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none bg-slate-50">
-            <option value="all" data-i18n="optAllStatus">সকল রক্তদাতা</option>
-            <option value="eligible" data-i18n="optEligible">শুধুমাত্র প্রস্তুত (Eligible)</option>
-            <option value="waiting" data-i18n="optWaiting">বিরতিতে আছেন</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="filterSearchLabel">নাম বা ঠিকানা খুঁজুন</label>
-          <input id="filter-search" oninput="renderDonors()" type="text" placeholder="যেমন: আহমেদ মুন্না বা রামগঞ্জ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none bg-slate-50" />
-        </div>
-      </div>
-
-      <!-- Result Count -->
-      <div class="flex items-center justify-between text-sm text-slate-600">
-        <p id="donor-result-count">মোট ০ জন রক্তদাতা পাওয়া গেছে</p>
-        <button onclick="resetFilters()" class="text-crimson-600 hover:underline font-medium text-xs" data-i18n="resetFilterBtn">ফিল্টার রিসেট করুন</button>
-      </div>
-
-      <!-- Donors Grid -->
-      <div id="donors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ==================== LOGIN / REGISTER / DASHBOARD TAB ==================== -->
-    <section id="tab-auth" class="tab-content max-w-2xl mx-auto">
-      
-      <!-- Auth Forms (Visible when NOT logged in) -->
-      <div id="auth-forms-container" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
-          <button id="btn-show-login" onclick="showAuthMode('login')" class="py-4 text-sm sm:text-base font-bold text-crimson-600 border-b-2 border-crimson-600 bg-white transition">
-            <i class="fa-solid fa-right-to-bracket mr-1.5"></i><span data-i18n="tabLoginBtn">লগইন করুন</span>
-          </button>
-          <button id="btn-show-register" onclick="showAuthMode('register')" class="py-4 text-sm sm:text-base font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-800 transition">
-            <i class="fa-solid fa-user-plus mr-1.5"></i><span data-i18n="tabRegBtn">নতুন নিবন্ধন</span>
-          </button>
-        </div>
-
-        <!-- Login Form -->
-        <form id="form-login" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-5">
-          <div class="text-center mb-2">
-            <h3 class="text-xl font-bold text-slate-900" data-i18n="loginTitle">রক্তদাতা লগইন</h3>
-            <p class="text-sm text-slate-500" data-i18n="loginSub">আপনার নিবন্ধিত মোবাইল নম্বর ও পাসওয়ার্ড দিন</p>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelPhone">মোবাইল নম্বর</label>
-            <input id="login-phone" type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelPassword">পাসওয়ার্ড</label>
-            <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 focus:border-crimson-500 outline-none" />
-          </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow-md shadow-crimson-600/20 transition" data-i18n="loginSubmitBtn">
-            লগইন করুন
-          </button>
-          <p id="demo-login-note" class="text-xs text-center text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            ডেমো লগইন: মোবাইল <strong>01711223344</strong> এবং পাসওয়ার্ড <strong>123456</strong>
-          </p>
-        </form>
-
-        <!-- Register Form -->
-        <form id="form-register" onsubmit="handleRegister(event)" class="p-6 sm:p-8 space-y-4 hidden">
-          <div class="text-center mb-2">
-            <h3 class="text-xl font-bold text-slate-900" data-i18n="regTitle">নতুন রক্তদাতা নিবন্ধন</h3>
-            <p class="text-sm text-slate-500" data-i18n="regSub">রামগঞ্জের রক্তদান নেটওয়ার্কে যুক্ত হোন</p>
-          </div>
-
-          <!-- Optional Photo Upload with Preview -->
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
-            <div id="reg-photo-preview" class="w-20 h-20 rounded-2xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-2xl font-bold overflow-hidden shrink-0">
-              <i class="fa-solid fa-camera"></i>
+    <!-- Profile & Edit Profile Section -->
+    <section id="tab-profile" class="tab-content space-y-6">
+      <div class="rounded-2xl overflow-hidden bg-white shadow-sm border border-slate-200">
+        <div class="bg-rose-600 text-white p-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img id="profile-avatar-preview" src="https://via.placeholder.com/72" alt="Ahmed Munna" class="w-16 h-16 rounded-full object-cover border-2 border-white/80 bg-white" />
+            <div>
+              <h1 class="text-xl font-bold">Ahmed Munna</h1>
+              <p id="profile-phone-display" class="text-sm text-rose-100">01601604806</p>
             </div>
-            <div class="flex-1 w-full text-center sm:text-left space-y-1.5">
-              <label class="block text-sm font-semibold text-slate-700" data-i18n="labelPhotoOptional">প্রোফাইল ছবি (ঐচ্ছিক / ফ্রি)</label>
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <input id="reg-photo-input" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'reg')" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-50 file:text-crimson-700 hover:file:bg-crimson-100 cursor-pointer" />
-                <button type="button" onclick="clearPhoto('reg')" class="text-xs text-slate-500 hover:text-crimson-600 font-medium" data-i18n="removePhotoBtn">ছবি মুছুন</button>
+          </div>
+          <button type="button" id="toggle-edit-btn" class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-semibold transition">
+            প্রোফাইল এডিট করুন
+          </button>
+        </div>
+
+        <div class="p-6 flex flex-wrap items-center justify-between gap-4 bg-emerald-50/70 border-t border-emerald-100">
+          <div>
+            <div class="text-xs text-emerald-700 font-medium">সর্বশেষ রক্তদানের সময়কাল</div>
+            <div id="last-donation-display" class="text-lg font-bold text-emerald-950">02/08/2026</div>
+          </div>
+          <div class="text-sm text-slate-600">
+            এলাকা: <span id="union-display" class="font-semibold text-slate-800">নোয়াগাঁও / Noagaon</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Card (Closes on Save) -->
+      <div id="edit-profile-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900">প্রোফাইল ও রক্তদানের তারিখ আপডেট করুন</h2>
+          <button type="button" id="close-edit-card-btn" class="text-slate-400 hover:text-slate-700 text-sm" aria-label="Close">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <form id="profile-form" class="space-y-5">
+          <div class="flex flex-wrap items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <img id="form-avatar-preview" src="https://via.placeholder.com/64" alt="Preview" class="w-14 h-14 rounded-full object-cover border border-slate-300 bg-white" />
+            <div class="space-y-1">
+              <div class="text-sm font-medium text-slate-700">প্রোফাইল ছবি (ঐচ্ছিক / ফ্রি)</div>
+              <div class="flex flex-wrap items-center gap-3 text-sm">
+                <input id="avatar-input" type="file" accept="image/*" class="text-xs text-slate-600" />
+                <button type="button" id="remove-avatar-btn" class="text-rose-600 hover:underline text-xs font-medium">ছবি মুছুন</button>
               </div>
-              <p class="text-[11px] text-slate-500" data-i18n="photoHint">ছবি স্বয়ংক্রিয়ভাবে ছোট (compressed) করে সেভ হবে।</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="sm:col-span-2">
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelFullName">পূর্ণ নাম *</label>
-              <input id="reg-name" type="text" required placeholder="যেমন: আহমেদ মুন্না " class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none" />
-            </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelBloodGroup">রক্তের গ্রুপ *</label>
-              <select id="reg-blood" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none bg-white">
-                <option value="" data-i18n="optSelect">নির্বাচন করুন</option>
-                <option value="A+">A+</option>
-                <option value="A-">A-</option>
-                <option value="B+">B+</option>
-                <option value="B-">B-</option>
-                <option value="O+">O+</option>
-                <option value="O-">O-</option>
-                <option value="AB+">AB+</option>
-                <option value="AB-">AB-</option>
+              <label for="union-select" class="block text-sm font-medium text-slate-700 mb-1">ইউনিয়ন / এলাকা</label>
+              <select id="union-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                <option value="নোয়াগাঁও / Noagaon" selected>নোয়াগাঁও / Noagaon</option>
+                <option value="রামগঞ্জ পৌরসভা">রামগঞ্জ পৌরসভা</option>
+                <option value="কাঞ্চনপুর">কাঞ্চনপুর</option>
+                <option value="ভাদুর">ভাদুর</option>
               </select>
             </div>
+
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelPhoneId">মোবাইল নম্বর (লগইন আইডি) *</label>
-              <input id="reg-phone" type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelPasswordReq">পাসওয়ার্ড *</label>
-              <input id="reg-password" type="password" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষর" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelUnionReq">ইউনিয়ন / এলাকা *</label>
-              <select id="reg-union" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none bg-white">
-                <option value="" data-i18n="optSelect">নির্বাচন করুন</option>
-                <option value="রামগঞ্জ পৌরসভা">রামগঞ্জ পৌরসভা / Ramganj Pourashava</option>
-                <option value="ইছাপুর">ইছাপুর / Ichapur</option>
-                <option value="কাঞ্চনপুর">কাঞ্চনপুর / Kanchanpur</option>
-                <option value="চণ্ডীপুর">চণ্ডীপুর / Chandipur</option>
-                <option value="দরবেশপুর">দরবেশপুর / Darbeshpur</option>
-                <option value="নোয়াগাঁও">নোয়াগাঁও / Noagaon</option>
-                <option value="ভাদুর">ভাদুর / Bhadur</option>
-                <option value="ভাটরা">ভাটরা / Bhatra</option>
-                <option value="লামচর">লামচর / Lamchar</option>
-                <option value="করপাড়া">করপাড়া / Karpara</option>
-                <option value="ভোলাকোট">ভোলাকোট / Bholakot</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelAddressReq">বিস্তারিত ঠিকানা (গ্রাম/ওয়ার্ড) *</label>
-              <input id="reg-address" type="text" required placeholder="যেমন: সোনাপুর বাজার, ওয়ার্ড নং ৪" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-crimson-500 outline-none" />
-            </div>
-            <div class="sm:col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-              <label class="flex items-center gap-2.5 cursor-pointer">
-                <input id="reg-never-donated" type="checkbox" onchange="toggleLastDateInput(this, 'reg-last-date')" class="w-4 h-4 text-crimson-600 rounded focus:ring-crimson-500" />
-                <span class="text-sm font-medium text-slate-700" data-i18n="labelNeverDonated">আমি কখনো রক্ত দিইনি (এখন রক্তদানে প্রস্তুত)</span>
-              </label>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="labelLastDate">সর্বশেষ রক্তদানের তারিখ</label>
-                <input id="reg-last-date" type="date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-crimson-500" />
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" required class="w-4 h-4 mt-1 text-crimson-600 rounded focus:ring-crimson-500" />
-                <span class="text-xs text-slate-600" data-i18n="labelConsent">আমি নিশ্চিত করছি যে আমার বয়স ১৮+ এবং ওজন ৪৮ কেজির বেশি। আমি স্বেচ্ছায় ও বিনামূল্যে রক্তদানে আগ্রহী।</span>
-              </label>
+              <label for="phone-input" class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর</label>
+              <input id="phone-input" type="tel" value="01601604806" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" required />
             </div>
           </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow-md shadow-crimson-600/20 transition" data-i18n="regSubmitBtn">
-            নিবন্ধন সম্পন্ন করুন
-          </button>
-        </form>
-      </div>
 
-      <!-- Donor Dashboard (Visible when LOGGED IN) -->
-      <div id="donor-dashboard" class="hidden space-y-6">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-gradient-to-r from-crimson-600 to-rose-600 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div id="dash-avatar-wrap" class="w-16 h-16 rounded-2xl bg-white text-crimson-600 flex items-center justify-center text-2xl font-bold shadow-md overflow-hidden shrink-0">O+</div>
-              <div>
-                <h3 id="dash-name" class="text-xl font-bold">ব্যবহারকারীর নাম</h3>
-                <p id="dash-phone" class="text-rose-100 text-sm">01XXXXXXXXX</p>
-              </div>
+          <div>
+            <label for="address-input" class="block text-sm font-medium text-slate-700 mb-1">বিস্তারিত ঠিকানা</label>
+            <input id="address-input" type="text" value="Hotatia,Ramgonj,Lakshmipur" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input id="never-donated-checkbox" type="checkbox" class="rounded border-slate-300" />
+              <span>কখনো রক্ত দিইনি</span>
+            </label>
+            <div>
+              <label for="last-donation-input" class="block text-sm font-medium text-slate-700 mb-1">সর্বশেষ রক্তদানের নতুন তারিখ</label>
+              <input id="last-donation-input" type="date" value="2026-08-02" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
             </div>
-            <button onclick="handleLogout()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-semibold transition self-start sm:self-center">
-              <i class="fa-solid fa-right-from-bracket mr-1.5"></i><span data-i18n="logoutBtn">লগআউট</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" id="save-profile-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-sm transition disabled:opacity-60">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i>
+              <span data-i18n="saveChangesBtn">পরিবর্তন সংরক্ষণ করুন</span>
+            </button>
+            <button type="button" id="cancel-edit-btn" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700">
+              বাতিল
             </button>
           </div>
-
-          <div class="p-6 space-y-6">
-            <!-- Status Banner -->
-            <div id="dash-status-box" class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide opacity-80" data-i18n="dashElapsedHeading">সর্বশেষ রক্তদানের সময়কাল</p>
-                <p id="dash-elapsed-text" class="text-lg font-bold mt-0.5">হিসাব করা হচ্ছে...</p>
-                <p id="dash-last-date-display" class="text-xs opacity-80 mt-0.5"></p>
-              </div>
-              <span id="dash-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-center"></span>
-            </div>
-
-            <!-- Update Form -->
-            <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
-              <h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2" data-i18n="dashUpdateTitle">প্রোফাইল ও রক্তদানের তারিখ আপডেট করুন</h4>
-
-              <!-- Update Photo -->
-              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
-                <div id="dash-photo-preview" class="w-16 h-16 rounded-2xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-xl font-bold overflow-hidden shrink-0"></div>
-                <div class="flex-1 w-full text-center sm:text-left space-y-1.5">
-                  <label class="block text-xs font-semibold text-slate-700" data-i18n="labelPhotoOptional">প্রোফাইল ছবি (ঐচ্ছিক / ফ্রি)</label>
-                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <input id="dash-photo-input" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'dash')" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-50 file:text-crimson-700 hover:file:bg-crimson-100 cursor-pointer" />
-                    <button type="button" onclick="clearPhoto('dash')" class="text-xs text-slate-500 hover:text-crimson-600 font-medium" data-i18n="removePhotoBtn">ছবি মুছুন</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="filterUnionLabel">ইউনিয়ন / এলাকা</label>
-                  <select id="dash-edit-union" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-crimson-500">
-                    <option value="রামগঞ্জ পৌরসভা">রামগঞ্জ পৌরসভা / Ramganj Pourashava</option>
-                    <option value="ইছাপুর">ইছাপুর / Ichapur</option>
-                    <option value="কাঞ্চনপুর">কাঞ্চনপুর / Kanchanpur</option>
-                    <option value="চণ্ডীপুর">চণ্ডীপুর / Chandipur</option>
-                    <option value="দরবেশপুর">দরবেশপুর / Darbeshpur</option>
-                    <option value="নোয়াগাঁও">নোয়াগাঁও / Noagaon</option>
-                    <option value="ভাদুর">ভাদুর / Bhadur</option>
-                    <option value="ভাটরা">ভাটরা / Bhatra</option>
-                    <option value="লামচর">লামচর / Lamchar</option>
-                    <option value="করপাড়া">করপাড়া / Karpara</option>
-                    <option value="ভোলাকোট">ভোলাকোট / Bholakot</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="labelPhone">মোবাইল নম্বর</label>
-                  <input id="dash-edit-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-crimson-500" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="labelAddressShort">বিস্তারিত ঠিকানা</label>
-                  <input id="dash-edit-address" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-crimson-500" />
-                </div>
-                <div class="sm:col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
-                  <label class="flex items-center gap-2 cursor-pointer">
-                    <input id="dash-never-donated" type="checkbox" onchange="toggleLastDateInput(this, 'dash-edit-last-date')" class="w-4 h-4 text-crimson-600 rounded" />
-                    <span class="text-sm font-medium text-slate-700" data-i18n="labelNeverDonatedShort">কখনো রক্ত দিইনি</span>
-                  </label>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="labelNewLastDate">সর্বশেষ রক্তদানের নতুন তারিখ</label>
-                    <input id="dash-edit-last-date" type="date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-crimson-500" />
-                  </div>
-                </div>
-              </div>
-              <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow-sm transition">
-                <i class="fa-solid fa-floppy-disk mr-1.5"></i><span data-i18n="saveChangesBtn">পরিবর্তন সংরক্ষণ করুন</span>
-              </button>
-            </form>
-          </div>
-        </div>
+        </form>
       </div>
     </section>
 
-    <!-- ==================== HERITAGE OF RAMGANJ TAB ==================== -->
-    <section id="tab-heritage" class="tab-content space-y-6">
+    <!-- Other Tabs (Placeholder for switching) -->
+    <section id="tab-home" class="tab-content hidden bg-white rounded-2xl border border-slate-200 p-6">
+      <h2 class="text-xl font-bold">হোম</h2>
+      <p class="text-sm text-slate-600 mt-1">RoktifyRamgonj ড্যাশবোর্ড।</p>
+    </section>
+
+    <section id="tab-search" class="tab-content hidden bg-white rounded-2xl border border-slate-200 p-6">
+      <h2 class="text-xl font-bold">রক্তদাতা খুঁজুন</h2>
+      <p class="text-sm text-slate-600 mt-1">এলাকা ও রক্তের গ্রুপ অনুযায়ী দাতা খুঁজুন।</p>
+    </section>
+
+    <!-- ============ HERITAGE OF RAMGANJ TAB ============ -->
+    <section id="tab-heritage" class="tab-content hidden space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-crimson-50 text-crimson-700 text-xs font-bold" data-i18n="heritageBadge">লক্ষ্মীপুর জেলার গৌরব</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold" data-i18n="heritageBadge">লক্ষ্মীপুর জেলার গৌরব</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="heritageTitle">রামগঞ্জের ঐতিহ্য ও দর্শনীয় স্থান</h2>
-        <p class="text-sm sm:text-base text-slate-500" data-i18n="heritageSub">ইতিহাস, সংস্কৃতি ও ধর্মীয় সম্প্রীতিতে সমৃদ্ধ আমাদের প্রিয় রামগঞ্জ উপজেলার কিছু উল্লেখযোগ্য ঐতিহাসিক স্থান।</p>
+        <p class="text-sm sm:text-base text-slate-500" data-i18n="heritageSub">ইতিহাস, সংস্কৃতি ও ধর্মীয় সম্প্রীতিতে সমৃদ্ধ আমাদের প্রিয় রামগঞ্জ উপজেলার কিছু উল্লেখযোগ্য ঐতিহ্য।</p>
       </div>
       <div id="heritage-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
-
-    <!-- ==================== EMERGENCY HELPLINES TAB ==================== -->
-    <section id="tab-emergency" class="tab-content space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900" data-i18n="emergencyHeading">জরুরি সেবা ও হেল্পলাইন</h2>
-          <p class="text-sm text-slate-500 mt-1" data-i18n="emergencySub">যেকোনো জরুরি প্রয়োজনে সরাসরি নিচের বাটনে ক্লিক করে কল করুন।</p>
-        </div>
-        <a href="tel:999" class="px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow-md shadow-crimson-600/20 flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-phone-volume animate-bounce"></i>
-          <span data-i18n="call999Btn">জাতীয় জরুরি সেবা ৯৯৯</span>
-        </a>
-      </div>
-      <div id="helplines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 flex items-start gap-2.5">
-        <i class="fa-solid fa-circle-info text-slate-500 text-sm mt-0.5"></i>
-        <p id="emergency-note"><strong>দ্রষ্টব্য:</strong> এখানে প্রদর্শিত স্থানীয় কিছু নম্বর পরিবর্তনশীল হতে পারে। অ্যাডমিন প্যানেল বা কোড থেকে যে কোনো সময় রামগঞ্জের হালনাগাদ জরুরি নম্বর আপডেট করা যাবে।</p>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-lg flex items-center justify-around py-2 px-1">
-    <button onclick="switchTab('home')" data-tab="home" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-crimson-600 px-3 py-1">
-      <i class="fa-solid fa-house text-lg"></i>
-      <span class="text-[10px] font-semibold" data-i18n="mobHome">হোম</span>
-    </button>
-    <button onclick="switchTab('donors')" data-tab="donors" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-500 px-3 py-1">
-      <i class="fa-solid fa-magnifying-glass text-lg"></i>
-      <span class="text-[10px] font-semibold" data-i18n="mobDonors">রক্তদাতা</span>
-    </button>
-    <button onclick="switchTab('auth')" data-tab="auth" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-500 px-3 py-1">
-      <i class="fa-solid fa-user-circle text-lg"></i>
-      <span class="text-[10px] font-semibold" data-i18n="mobProfile">প্রোফাইল</span>
-    </button>
-    <button onclick="switchTab('heritage')" data-tab="heritage" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-500 px-3 py-1">
-      <i class="fa-solid fa-landmark text-lg"></i>
-      <span class="text-[10px] font-semibold" data-i18n="mobHeritage">ঐতিহ্য</span>
-    </button>
-    <button onclick="switchTab('emergency')" data-tab="emergency" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-500 px-3 py-1">
-      <i class="fa-solid fa-phone-volume text-lg"></i>
-      <span class="text-[10px] font-semibold" data-i18n="mobEmergency">জরুরি</span>
-    </button>
-  </nav>
-
-  <!-- Footer -->
-  <footer class="hidden md:block bg-white border-t border-slate-200 py-6 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
-      <p class="font-semibold text-slate-700" data-i18n="footerTitle">RoktifyRamgonj (রকটিফাই রামগঞ্জ)</p>
-      <p class="text-xs mt-1" data-i18n="footerSub">স্বেচ্ছাসেবী রক্তদান নেটওয়ার্ক ও জরুরি সেবা • রামগঞ্জ, লক্ষ্মীপুর, বাংলাদেশ।</p>
-    </div>
+  <footer class="mt-12 py-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
+    <div class="font-semibold text-slate-700">RoktifyRamgonj (রক্তটিফাই রামগঞ্জ)</div>
+    <div>স্বেচ্ছাসেবী রক্তদান নেটওয়ার্ক ও জরুরি সেবা • রামগঞ্জ, লক্ষ্মীপুর, বাংলাদেশ।</div>
   </footer>
 
-  <!-- Main Application Script -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    (function () {
+      const STORAGE_KEY = "roktify_profile_v2";
+      const DEFAULT_AVATAR = "https://via.placeholder.com/72";
 
-    // ==================== BILINGUAL I18N DICTIONARY ====================
-    let currentLang = localStorage.getItem('roktify_lang') || 'bn';
+      const profileForm = document.getElementById("profile-form");
+      const editCard = document.getElementById("edit-profile-card");
+      const saveBtn = document.getElementById("save-profile-btn");
+      const toggleEditBtn = document.getElementById("toggle-edit-btn");
+      const closeEditCardBtn = document.getElementById("close-edit-card-btn");
+      const cancelEditBtn = document.getElementById("cancel-edit-btn");
+      const statusToast = document.getElementById("status-toast");
+      const neverDonatedCheckbox = document.getElementById("never-donated-checkbox");
+      const lastDonationInput = document.getElementById("last-donation-input");
+      const avatarInput = document.getElementById("avatar-input");
+      const removeAvatarBtn = document.getElementById("remove-avatar-btn");
+      const profileAvatarPreview = document.getElementById("profile-avatar-preview");
+      const formAvatarPreview = document.getElementById("form-avatar-preview");
 
-    const I18N = {
-      bn: {
-        headerSubtitle: 'রকটিফাই রামগঞ্জ • মানবতার সেবায়',
-        navHome: 'হোম',
-        navDonors: 'রক্তদাতা খুঁজুন',
-        navHeritage: 'রামগঞ্জের ঐতিহ্য',
-        navEmergency: 'জরুরি সেবা',
-        authBtnDesktop: 'লগইন / নিবন্ধন',
-        authBtnMobile: 'লগইন',
-        mobHome: 'হোম',
-        mobDonors: 'রক্তদাতা',
-        mobProfile: 'প্রোফাইল',
-        mobHeritage: 'ঐতিহ্য',
-        mobEmergency: 'জরুরি',
-        heroBadge: 'রামগঞ্জ, লক্ষ্মীপুর • সম্পূর্ণ বিনামূল্যে',
-        heroTitle: 'আপনার এক ব্যাগ রক্ত,<br/>বাঁচাতে পারে একটি প্রাণ।',
-        heroDesc: 'রামগঞ্জ উপজেলার সকল স্বেচ্ছাসেবী রক্তদাতা, ঐতিহ্য এবং জরুরি সেবার সমন্বিত ডিজিটাল প্ল্যাটফর্ম <strong>রকটিফাই রামগঞ্জ</strong>। দ্রুত রক্তদাতা খুঁজুন অথবা নিজেই রক্তদাতা হিসেবে নিবন্ধন করুন।',
-        heroCtaReg: 'রক্তদাতা হিসেবে নিবন্ধন করুন',
-        heroCtaFind: 'রক্ত খুঁজুন',
-        quickSearchTitle: 'দ্রুত রক্তের গ্রুপ দিয়ে খুঁজুন',
-        quickSearchHint: 'যে কোনো গ্রুপে ক্লিক করুন',
-        statTotalLabel: 'মোট নিবন্ধিত রক্তদাতা',
-        statEligibleLabel: 'এই মুহূর্তে রক্তদানে প্রস্তুত',
-        statEmergencyLabel: 'জরুরি হেল্পলাইন ও সেবা',
-        awarenessTitle: 'রক্তদানের জরুরি নিয়মাবলি',
-        awarenessDesc: '১৮ থেকে ৬০ বছর বয়সী সুস্থ ব্যক্তি যার ওজন ৪৮ কেজি বা তার বেশি, তিনি প্রতি <strong>৩ মাস (৯০ দিন)</strong> পর পর নিরাপদে রক্ত দিতে পারেন। রক্তদানের আগে ও পরে পর্যাপ্ত বিশুদ্ধ পানি পান করুন। কোনো দালাল বা আর্থিক লেনদেন ছাড়াই রক্তদান নিশ্চিত করুন।',
-        donorsHeading: 'রক্তদাতা খুঁজুন',
-        donorsSub: 'রামগঞ্জ উপজেলার ইউনিয়ন ও রক্তের গ্রুপ অনুযায়ী সরাসরি রক্তদাতাদের সাথে যোগাযোগ করুন।',
-        becomeDonorBtn: 'আমিও রক্তদাতা হতে চাই',
-        filterBloodLabel: 'রক্তের গ্রুপ',
-        optAllGroups: 'সকল গ্রুপ',
-        filterUnionLabel: 'ইউনিয়ন / এলাকা',
-        optAllUnions: 'সকল ইউনিয়ন/এলাকা',
-        filterStatusLabel: 'অবস্থা (Status)',
-        optAllStatus: 'সকল রক্তদাতা',
-        optEligible: 'শুধুমাত্র প্রস্তুত (Eligible)',
-        optWaiting: 'বিরতিতে আছেন',
-        filterSearchLabel: 'নাম বা ঠিকানা খুঁজুন',
-        filterSearchPlaceholder: 'যেমন: তানভীর বা সোনাপুর...',
-        resetFilterBtn: 'ফিল্টার রিসেট করুন',
-        tabLoginBtn: 'লগইন করুন',
-        tabRegBtn: 'নতুন নিবন্ধন',
-        loginTitle: 'রক্তদাতা লগইন',
-        loginSub: 'আপনার নিবন্ধিত মোবাইল নম্বর ও পাসওয়ার্ড দিন',
-        labelPhone: 'মোবাইল নম্বর',
-        labelPassword: 'পাসওয়ার্ড',
-        loginSubmitBtn: 'লগইন করুন',
-        demoLoginNote: 'ডেমো লগইন: মোবাইল <strong>01711223344</strong> এবং পাসওয়ার্ড <strong>123456</strong>',
-        regTitle: 'নতুন রক্তদাতা নিবন্ধন',
-        regSub: 'রামগঞ্জের রক্তদান নেটওয়ার্কে যুক্ত হোন',
-        labelPhotoOptional: 'প্রোফাইল ছবি (ঐচ্ছিক / ফ্রি)',
-        removePhotoBtn: 'ছবি মুছুন',
-        photoHint: 'ছবি স্বয়ংক্রিয়ভাবে ছোট (compressed) করে সেভ হবে।',
-        labelFullName: 'পূর্ণ নাম *',
-        labelBloodGroup: 'রক্তের গ্রুপ *',
-        optSelect: 'নির্বাচন করুন',
-        labelPhoneId: 'মোবাইল নম্বর (লগইন আইডি) *',
-        labelPasswordReq: 'পাসওয়ার্ড *',
-        labelUnionReq: 'ইউনিয়ন / এলাকা *',
-        labelAddressReq: 'বিস্তারিত ঠিকানা (গ্রাম/ওয়ার্ড) *',
-        labelAddressShort: 'বিস্তারিত ঠিকানা',
-        labelNeverDonated: 'আমি কখনো রক্ত দিইনি (এখন রক্তদানে প্রস্তুত)',
-        labelNeverDonatedShort: 'কখনো রক্ত দিইনি',
-        labelLastDate: 'সর্বশেষ রক্তদানের তারিখ',
-        labelNewLastDate: 'সর্বশেষ রক্তদানের নতুন তারিখ',
-        labelConsent: 'আমি নিশ্চিত করছি যে আমার বয়স ১৮+ এবং ওজন ৪৮ কেজির বেশি। আমি স্বেচ্ছায় ও বিনামূল্যে রক্তদানে আগ্রহী।',
-        regSubmitBtn: 'নিবন্ধন সম্পন্ন করুন',
-        logoutBtn: 'লগআউট',
-        dashElapsedHeading: 'সর্বশেষ রক্তদানের সময়কাল',
-        dashUpdateTitle: 'প্রোফাইল ও রক্তদানের তারিখ আপডেট করুন',
-        saveChangesBtn: 'পরিবর্তন সংরক্ষণ করুন',
-        heritageBadge: 'লক্ষ্মীপুর জেলার গৌরব',
-        heritageTitle: 'রামগঞ্জের ঐতিহ্য ও দর্শনীয় স্থান',
-        heritageSub: 'ইতিহাস, সংস্কৃতি ও ধর্মীয় সম্প্রীতিতে সমৃদ্ধ আমাদের প্রিয় রামগঞ্জ উপজেলার কিছু উল্লেখযোগ্য ঐতিহাসিক স্থান।',
-        emergencyHeading: 'জরুরি সেবা ও হেল্পলাইন',
-        emergencySub: 'যেকোনো জরুরি প্রয়োজনে সরাসরি নিচের বাটনে ক্লিক করে কল করুন।',
-        call999Btn: 'জাতীয় জরুরি সেবা ৯৯৯',
-        emergencyNote: '<strong>দ্রষ্টব্য:</strong> এখানে প্রদর্শিত স্থানীয় কিছু নম্বর পরিবর্তনশীল হতে পারে। অ্যাডমিন প্যানেল বা কোড থেকে যে কোনো সময় রামগঞ্জের হালনাগাদ জরুরি নম্বর আপডেট করা যাবে।',
-        footerTitle: 'RoktifyRamgonj (রকটিফাই রামগঞ্জ)',
-        footerSub: 'স্বেচ্ছাসেবী রক্তদান নেটওয়ার্ক ও জরুরি সেবা • রামগঞ্জ, লক্ষ্মীপুর, বাংলাদেশ।',
-        callBtn: 'কল করুন',
-        lastDonationLabel: 'সর্বশেষ রক্তদান:',
-        eligibleBadge: 'রক্তদানে প্রস্তুত',
-        noDonorsTitle: 'কোনো রক্তদাতা পাওয়া যায়নি',
-        noDonorsSub: 'অনুগ্রহ করে ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।',
-        toastLoginSuccess: 'সফলভাবে লগইন হয়েছে!',
-        toastLoginError: 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।',
-        toastPhoneExists: 'এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত!',
-        toastRegSuccess: 'অভিনন্দন! আপনার নিবন্ধন সফল হয়েছে।',
-        toastUpdateSuccess: 'আপনার তথ্য সফলভাবে আপডেট হয়েছে!',
-        toastLogout: 'আপনি সফলভাবে লগআউট হয়েছেন।',
-        toastPhotoError: 'ছবি প্রসেস করা যায়নি। অন্য একটি ছবি চেষ্টা করুন।',
-        datePrefix: 'তারিখ:'
-      },
-      en: {
-        headerSubtitle: 'RoktifyRamgonj • Serving Humanity',
-        navHome: 'Home',
-        navDonors: 'Find Donors',
-        navHeritage: 'Ramganj Heritage',
-        navEmergency: 'Emergency',
-        authBtnDesktop: 'Login / Register',
-        authBtnMobile: 'Login',
-        mobHome: 'Home',
-        mobDonors: 'Donors',
-        mobProfile: 'Profile',
-        mobHeritage: 'Heritage',
-        mobEmergency: 'Emergency',
-        heroBadge: 'Ramganj, Lakshmipur • 100% Free',
-        heroTitle: 'Your one bag of blood,<br/>can save a precious life.',
-        heroDesc: '<strong>RoktifyRamgonj</strong> is a unified digital platform for voluntary blood donors, local heritage, and emergency helplines in Ramganj Upazila. Find a donor quickly or register as a lifesaver today.',
-        heroCtaReg: 'Register as a Donor',
-        heroCtaFind: 'Find Blood',
-        quickSearchTitle: 'Quick Search by Blood Group',
-        quickSearchHint: 'Tap any blood group',
-        statTotalLabel: 'Total Registered Donors',
-        statEligibleLabel: 'Eligible to Donate Now',
-        statEmergencyLabel: 'Emergency Helplines',
-        awarenessTitle: 'Essential Blood Donation Guidelines',
-        awarenessDesc: 'Healthy individuals aged 18–60 weighing 48 kg or more can safely donate blood every <strong>3 months (90 days)</strong>. Drink plenty of clean water before and after donating. Always ensure voluntary donation without any brokers or financial transactions.',
-        donorsHeading: 'Find Blood Donors',
-        donorsSub: 'Filter by Ramganj union/area and blood group to contact donors directly.',
-        becomeDonorBtn: 'I want to donate',
-        filterBloodLabel: 'Blood Group',
-        optAllGroups: 'All Groups',
-        filterUnionLabel: 'Union / Area',
-        optAllUnions: 'All Unions / Areas',
-        filterStatusLabel: 'Status',
-        optAllStatus: 'All Donors',
-        optEligible: 'Eligible Now Only',
-        optWaiting: 'In Recovery Period',
-        filterSearchLabel: 'Search Name or Address',
-        filterSearchPlaceholder: 'e.g. Tanvir or Sonapur...',
-        resetFilterBtn: 'Reset Filters',
-        tabLoginBtn: 'Login',
-        tabRegBtn: 'Register',
-        loginTitle: 'Donor Login',
-        loginSub: 'Enter your registered mobile number and password',
-        labelPhone: 'Mobile Number',
-        labelPassword: 'Password',
-        loginSubmitBtn: 'Login',
-        demoLoginNote: 'Demo Login: Mobile <strong>01711223344</strong> & Password <strong>123456</strong>',
-        regTitle: 'New Donor Registration',
-        regSub: 'Join the Ramganj blood donation network',
-        labelPhotoOptional: 'Profile Photo (Optional / Free)',
-        removePhotoBtn: 'Remove Photo',
-        photoHint: 'Photo is automatically compressed before saving.',
-        labelFullName: 'Full Name *',
-        labelBloodGroup: 'Blood Group *',
-        optSelect: 'Select',
-        labelPhoneId: 'Mobile Number (Login ID) *',
-        labelPasswordReq: 'Password *',
-        labelUnionReq: 'Union / Area *',
-        labelAddressReq: 'Detailed Address (Village/Ward) *',
-        labelAddressShort: 'Detailed Address',
-        labelNeverDonated: 'I have never donated before (Eligible now)',
-        labelNeverDonatedShort: 'Never donated before',
-        labelLastDate: 'Last Donation Date',
-        labelNewLastDate: 'New Last Donation Date',
-        labelConsent: 'I confirm that I am 18+ years old and weigh over 48 kg. I am willing to donate blood voluntarily and free of charge.',
-        regSubmitBtn: 'Complete Registration',
-        logoutBtn: 'Logout',
-        dashElapsedHeading: 'Time Since Last Donation',
-        dashUpdateTitle: 'Update Profile & Donation Date',
-        saveChangesBtn: 'Save Changes',
-        heritageBadge: 'Pride of Lakshmipur District',
-        heritageTitle: 'Heritage & Landmarks of Ramganj',
-        heritageSub: 'Explore the historic, cultural, and spiritual landmarks of our beloved Ramganj Upazila.',
-        emergencyHeading: 'Emergency Services & Helplines',
-        emergencySub: 'Tap any button below to call directly in an emergency.',
-        call999Btn: 'National Emergency 999',
-        emergencyNote: '<strong>Note:</strong> Some local numbers shown here may change over time. They can be updated anytime from the code or admin panel.',
-        footerTitle: 'RoktifyRamgonj',
-        footerSub: 'Voluntary Blood Donation Network & Emergency Services • Ramganj, Lakshmipur, Bangladesh.',
-        callBtn: 'Call Now',
-        lastDonationLabel: 'Last Donation:',
-        eligibleBadge: 'Eligible Now',
-        noDonorsTitle: 'No donors found',
-        noDonorsSub: 'Please try changing your search filters.',
-        toastLoginSuccess: 'Logged in successfully!',
-        toastLoginError: 'Invalid mobile number or password.',
-        toastPhoneExists: 'This mobile number is already registered!',
-        toastRegSuccess: 'Congratulations! Registration successful.',
-        toastUpdateSuccess: 'Your profile has been updated!',
-        toastLogout: 'You have been logged out.',
-        toastPhotoError: 'Could not process image. Please try another photo.',
-        datePrefix: 'Date:'
-      }
-    };
+      let currentAvatarDataUrl = "";
 
-    const HERITAGE_DATA = [
-      {
-        icon: 'fa-archway',
-        bg: 'from-amber-700 to-orange-900',
-        loc_bn: 'রামগঞ্জ পৌরসভা',
-        loc_en: 'Ramganj Pourashava',
-        title_bn: 'শ্রীরামপুর রাজবাড়ী',
-        title_en: 'Shreerampur Rajbari',
-        desc_bn: 'রামগঞ্জ উপজেলার অন্যতম প্রাচীন ও ঐতিহাসিক নিদর্শন শ্রীরামপুর রাজবাড়ী। শতবর্ষী এই জমিদার বাড়ির কারুকাজখচিত স্থাপত্যশৈলী ও বিশাল দিঘি আজও দর্শনার্থীদের মুগ্ধ করে। এটি রামগঞ্জের গৌরবময় অতীতের সাক্ষী হয়ে দাঁড়িয়ে আছে।',
-        desc_en: 'Shreerampur Rajbari is one of the oldest historical landmarks in Ramganj. The intricate architecture and vast pond of this century-old zamindar estate continue to captivate visitors as a witness to Ramganj’s glorious past.'
-      },
-      {
-        icon: 'fa-mosque',
-        bg: 'from-emerald-700 to-teal-900',
-        loc_bn: 'শ্যামপুর',
-        loc_en: 'Shyampur',
-        title_bn: 'শ্যামপুর দায়রা শরীফ',
-        title_en: 'Shyampur Daira Sharif',
-        desc_bn: 'ইসলাম প্রচার ও আধ্যাত্মিক শিক্ষার কেন্দ্র হিসেবে শ্যামপুর দায়রা শরীফ লক্ষ্মীপুর জেলাসহ সারা দেশে সুপরিচিত। প্রতি বছর এখানে বিভিন্ন ধর্মীয় মাহফিল ও অনুষ্ঠানে হাজার হাজার ভক্ত ও মুসল্লিদের সমাগম ঘটে।',
-        desc_en: 'Widely renowned across Lakshmipur and Bangladesh as a center for Islamic teaching and spirituality, Shyampur Daira Sharif hosts annual religious gatherings attended by thousands of devotees.'
-      },
-      {
-        icon: 'fa-kaaba',
-        bg: 'from-sky-700 to-indigo-900',
-        loc_bn: 'রামগঞ্জ বাজার',
-        loc_en: 'Ramganj Bazar',
-        title_bn: 'রামগঞ্জ বড় মসজিদ',
-        title_en: 'Ramganj Boro Masjid',
-        desc_bn: 'রামগঞ্জ পৌর শহরের প্রাণকেন্দ্রে অবস্থিত ঐতিহ্যবাহী বড় মসজিদটি স্থানীয় মুসলিম সম্প্রদায়ের অন্যতম প্রধান ইবাদতগাহ। এর বিশাল চত্বর ও নান্দনিক স্থাপত্য শহরের সৌন্দর্য বৃদ্ধি করেছে।',
-        desc_en: 'Located in the heart of Ramganj town, the historic Boro Masjid is a major place of worship for the local community, admired for its spacious courtyard and graceful architecture.'
-      },
-      {
-        icon: 'fa-tree-city',
-        bg: 'from-rose-700 to-slate-800',
-        loc_bn: 'নোয়াগাঁও / কাঞ্চনপুর',
-        loc_en: 'Noagaon / Kanchanpur',
-        title_bn: 'কাঁকড়তলা ও নোয়াগাঁওয়ের ঐতিহ্য',
-        title_en: 'Kakortola & Noagaon Heritage',
-        desc_bn: 'সবুজ শ্যামল প্রকৃতি, নারিকেল-সুপারির বাগান এবং প্রাচীন গ্রামীণ সংস্কৃতির জন্য নোয়াগাঁও ও কাঁকড়তলা অঞ্চল বিখ্যাত। এখানকার মানুষের আতিথেয়তা, শিক্ষা ও সামাজিক সম্প্রীতি রামগঞ্জের অন্যতম পরিচয়।',
-        desc_en: 'Famous for lush greenery, coconut and betel nut groves, and rich rural traditions, Noagaon and Kakortola reflect the hospitality, education, and social harmony of Ramganj.'
-      }
-    ];
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key;
-    }
-
-    // ==================== NUMBER, DATE & PHOTO HELPERS ====================
-    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    function formatNum(num) {
-      return currentLang === 'bn' ? String(num).replace(/\d/g, d => bnDigits[d]) : String(num);
-    }
-
-    function calculateDonationElapsed(dateString) {
-      if (!dateString) {
-        return {
-          text: currentLang === 'bn' ? 'কখনো রক্ত দেননি (প্রস্তুত)' : 'Never donated before (Eligible)',
-          isEligible: true,
-          daysTotal: 9999,
-          daysLeft: 0
-        };
+      function showToast(message, isError = false) {
+        if (!statusToast) return;
+        statusToast.textContent = message;
+        statusToast.className = isError
+          ? "rounded-xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 text-sm font-medium"
+          : "rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 text-sm font-medium";
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          statusToast.classList.add("hidden");
+        }, 3500);
       }
 
-      const last = new Date(dateString + 'T00:00:00');
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      if (isNaN(last.getTime()) || last > today) {
-        return {
-          text: currentLang === 'bn' ? 'কখনো রক্ত দেননি (প্রস্তুত)' : 'Never donated before (Eligible)',
-          isEligible: true,
-          daysTotal: 9999,
-          daysLeft: 0
-        };
+      function closeEditCard() {
+        editCard?.classList.add("hidden");
       }
 
-      const diffMs = today - last;
-      const daysTotal = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const isEligible = daysTotal >= 90;
-      const daysLeft = Math.max(0, 90 - daysTotal);
-
-      let years = today.getFullYear() - last.getFullYear();
-      let months = today.getMonth() - last.getMonth();
-      let days = today.getDate() - last.getDate();
-
-      if (days < 0) {
-        months -= 1;
-        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-        days += prevMonth.getDate();
-      }
-      if (months < 0) {
-        years -= 1;
-        months += 12;
+      function openEditCard() {
+        editCard?.classList.remove("hidden");
+        editCard?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      let parts = [];
-      if (currentLang === 'bn') {
-        if (years > 0) parts.push(`${formatNum(years)} বছর`);
-        if (months > 0) parts.push(`${formatNum(months)} মাস`);
-        if (days > 0 || parts.length === 0) parts.push(`${formatNum(days)} দিন`);
-        return { text: `${parts.join(' ')} আগে`, isEligible, daysTotal, daysLeft };
-      } else {
-        if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
-        if (months > 0) parts.push(`${months} ${months === 1 ? 'month' : 'months'}`);
-        if (days > 0 || parts.length === 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
-        return { text: `${parts.join(' ')} ago`, isEligible, daysTotal, daysLeft };
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach((sec) => {
+          sec.classList.add("hidden");
+        });
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const active = btn.dataset.tabBtn === tabName;
+          btn.classList.toggle("bg-rose-600", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("hover:bg-slate-100", !active);
+        });
       }
-    }
 
-    function formatDate(dateString) {
-      if (!dateString) return currentLang === 'bn' ? 'প্রযোজ্য নয়' : 'N/A';
-      const [y, m, d] = dateString.split('-');
-      return `${formatNum(d)}/${formatNum(m)}/${formatNum(y)}`;
-    }
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return "";
+        const parts = isoDate.split("-");
+        if (parts.length !== 3) return isoDate;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
 
-    function compressImageToBase64(file, maxSize = 220, quality = 0.72) {
-      return new Promise((resolve, reject) => {
+      function applyAvatar(src) {
+        const finalSrc = src || DEFAULT_AVATAR;
+        if (profileAvatarPreview) profileAvatarPreview.src = finalSrc;
+        if (formAvatarPreview) formAvatarPreview.src = finalSrc;
+      }
+
+      function hydrateFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+
+          if (saved.union) {
+            document.getElementById("union-select").value = saved.union;
+            document.getElementById("union-display").textContent = saved.union;
+          }
+          if (saved.phone) {
+            document.getElementById("phone-input").value = saved.phone;
+            document.getElementById("profile-phone-display").textContent = saved.phone;
+          }
+          if (typeof saved.address === "string") {
+            document.getElementById("address-input").value = saved.address;
+          }
+          if (neverDonatedCheckbox) {
+            neverDonatedCheckbox.checked = Boolean(saved.neverDonated);
+            if (lastDonationInput) {
+              lastDonationInput.disabled = Boolean(saved.neverDonated);
+              lastDonationInput.value = saved.neverDonated ? "" : (saved.lastDonation || "2026-08-02");
+            }
+          }
+          document.getElementById("last-donation-display").textContent = saved.neverDonated
+            ? "কখনো রক্ত দিইনি"
+            : (formatDisplayDate(saved.lastDonation) || "02/08/2026");
+
+          currentAvatarDataUrl = saved.avatar || "";
+          applyAvatar(currentAvatarDataUrl);
+        } catch (err) {
+          console.error("Failed to hydrate profile:", err);
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tabBtn));
+      });
+
+      toggleEditBtn?.addEventListener("click", openEditCard);
+      closeEditCardBtn?.addEventListener("click", closeEditCard);
+      cancelEditBtn?.addEventListener("click", closeEditCard);
+
+      neverDonatedCheckbox?.addEventListener("change", (e) => {
+        if (!lastDonationInput) return;
+        lastDonationInput.disabled = e.target.checked;
+        if (e.target.checked) lastDonationInput.value = "";
+      });
+
+      avatarInput?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
         const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
+        reader.onload = () => {
+          currentAvatarDataUrl = String(reader.result || "");
+          applyAvatar(currentAvatarDataUrl);
         };
-        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-    }
 
-    function getInitials(name = '') {
-      const cleaned = name.replace(/^(মোঃ|মো\.|মুঃ|মিসেস|মিস|md\.?|mr\.?)\s*/i, '').trim();
-      const parts = cleaned.split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return 'R';
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    function renderAvatarHTML(donor, sizeClass = 'w-12 h-12', textClass = 'text-base') {
-      if (donor.photo) {
-        return `<img src="${donor.photo}" alt="${donor.name}" class="${sizeClass} rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0" />`;
-      }
-      return `<div class="${sizeClass} rounded-2xl bg-crimson-600 text-white flex items-center justify-center font-bold ${textClass} shadow-sm shrink-0">${getInitials(donor.name)}</div>`;
-    }
-
-    // ==================== SAMPLE DATA & STORAGE ====================
-    const STORAGE_KEY = 'roktify_ramgonj_donors_v1';
-
-    const SAMPLE_DONORS = [
-      { id: 'd1', name: 'মোঃ তানভীর আহমেদ', bloodGroup: 'O+', phone: '01711223344', password: '123456', union: 'রামগঞ্জ পৌরসভা', address: 'সোনাপুর বাজার, ওয়ার্ড ৪', lastDonationDate: '2026-08-10', photo: '' },
-      { id: 'd2', name: 'সাইফুল ইসলাম', bloodGroup: 'A+', phone: '01812345678', password: '123456', union: 'ইছাপুর', address: 'শ্রীনগর, ইছাপুর', lastDonationDate: '2026-11-15', photo: '' },
-      { id: 'd3', name: 'নাজমুল হাসান', bloodGroup: 'B+', phone: '01911223355', password: '123456', union: 'কাঞ্চনপুর', address: 'কাঞ্চনপুর বাজার সংলগ্ন', lastDonationDate: '2026-06-20', photo: '' },
-      { id: 'd4', name: 'রাকিবুল ইসলাম', bloodGroup: 'AB+', phone: '01611223366', password: '123456', union: 'চণ্ডীপুর', address: 'চণ্ডীপুর পশ্চিম পাড়া', lastDonationDate: '', photo: '' },
-      { id: 'd5', name: 'মেহেদী হাসান', bloodGroup: 'O-', phone: '01722334455', password: '123456', union: 'দরবেশপুর', address: 'দরবেশপুর স্কুল রোড', lastDonationDate: '2026-05-02', photo: '' },
-      { id: 'd6', name: 'আরিফুল ইসলাম', bloodGroup: 'A-', phone: '01822334466', password: '123456', union: 'নোয়াগাঁও', address: 'নোয়াগাঁও বাজার, কাঁকড়তলা', lastDonationDate: '2026-12-01', photo: '' },
-      { id: 'd7', name: 'জাহিদুল ইসলাম', bloodGroup: 'B-', phone: '01733445566', password: '123456', union: 'ভাদুর', address: 'ভাদুর ইউনিয়ন পরিষদ সংলগ্ন', lastDonationDate: '2025-10-12', photo: '' },
-      { id: 'd8', name: 'কামরুল হাসান', bloodGroup: 'AB-', phone: '01933445577', password: '123456', union: 'ভাটরা', address: 'ভাটরা উচ্চ বিদ্যালয় রোড', lastDonationDate: '2026-07-18', photo: '' },
-      { id: 'd9', name: 'ইমরান হোসেন', bloodGroup: 'O+', phone: '01511223388', password: '123456', union: 'লামচর', address: 'লামচর বাজার, ওয়ার্ড ২', lastDonationDate: '2026-09-01', photo: '' },
-      { id: 'd10', name: 'ফারহান সাদিক', bloodGroup: 'B+', phone: '01844556677', password: '123456', union: 'করপাড়া', address: 'করপাড়া মধ্যপাড়া', lastDonationDate: '2026-11-28', photo: '' }
-    ];
-
-    const HELPLINES = [
-      { cat_bn: 'জাতীয় সেবা', cat_en: 'National', title_bn: 'জাতীয় জরুরি সেবা', title_en: 'National Emergency Service', desc_bn: 'পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স', desc_en: 'Police, Fire Service & Ambulance', number: '999', icon: 'fa-phone-volume', color: 'bg-crimson-50 text-crimson-600' },
-      { cat_bn: 'আইন-শৃঙ্খলা', cat_en: 'Law & Order', title_bn: 'রামগঞ্জ থানা (ডিউটি অফিসার)', title_en: 'Ramganj Police Station', desc_bn: 'যেকোনো আইনি সহায়তা ও নিরাপত্তা', desc_en: 'Duty Officer & Security Support', number: '01320-112600', icon: 'fa-shield-halved', color: 'bg-blue-50 text-blue-600' },
-      { cat_bn: 'অগ্নি নির্বাপণ', cat_en: 'Fire & Rescue', title_bn: 'রামগঞ্জ ফায়ার সার্ভিস', title_en: 'Ramganj Fire Service', desc_bn: 'অগ্নিকাণ্ড ও উদ্ধার কার্যক্রম', desc_en: 'Firefighting & Emergency Rescue', number: '01730-002377', icon: 'fa-fire-extinguisher', color: 'bg-orange-50 text-orange-600' },
-      { cat_bn: 'চিকিৎসা', cat_en: 'Medical', title_bn: 'রামগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স', title_en: 'Ramganj Upazila Health Complex', desc_bn: 'জরুরি বিভাগ (২৪ ঘণ্টা খোলা)', desc_en: 'Emergency Department (24/7)', number: '01730-324488', icon: 'fa-hospital', color: 'bg-emerald-50 text-emerald-600' },
-      { cat_bn: 'রোগী পরিবহন', cat_en: 'Ambulance', title_bn: 'সরকারি ও বেসরকারি অ্যাম্বুলেন্স', title_en: 'Ambulance Service', desc_bn: 'জরুরি রোগী পরিবহন সেবা', desc_en: 'Emergency Patient Transport', number: '01711-000999', icon: 'fa-truck-medical', color: 'bg-rose-50 text-rose-600' },
-      { cat_bn: 'বিদ্যুৎ', cat_en: 'Electricity', title_bn: 'রামগঞ্জ পল্লী বিদ্যুৎ অভিযোগ কেন্দ্র', title_en: 'Palli Bidyut Complaint Center', desc_bn: 'বিদ্যুৎ বিভ্রাট ও জরুরি মেরামত', desc_en: 'Power Outage & Repair', number: '01769-400334', icon: 'fa-bolt', color: 'bg-amber-50 text-amber-600' },
-      { cat_bn: 'তথ্য সেবা', cat_en: 'Telehealth', title_bn: 'স্বাস্থ্য বাতায়ন', title_en: 'Shasthyo Batayon', desc_bn: '২৪ ঘণ্টা বিনামূল্যে চিকিৎসকের পরামর্শ', desc_en: '24/7 Free Doctor Consultation', number: '16263', icon: 'fa-stethoscope', color: 'bg-teal-50 text-teal-600' },
-      { cat_bn: 'সুরক্ষা', cat_en: 'Protection', title_bn: 'নারী ও শিশু নির্যাতন প্রতিরোধ', title_en: 'Women & Child Helpline', desc_bn: 'জাতীয় হেল্পলাইন সেন্টার', desc_en: 'National Helpline Center', number: '109', icon: 'fa-hands-holding-child', color: 'bg-purple-50 text-purple-600' }
-    ];
-
-    function loadLocalDonors() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.warn('localStorage read error:', e);
-      }
-      return [...SAMPLE_DONORS];
-    }
-
-    function saveLocalDonors(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        console.warn('localStorage write error:', e);
-      }
-    }
-
-    let donors = loadLocalDonors();
-    let currentUser = null;
-    let regPhotoData = '';
-    let dashPhotoData = '';
-    let db = null;
-    let firebaseReady = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'roktify-ramgonj-app';
-
-    // ==================== PHOTO UPLOAD HANDLERS ====================
-    window.handlePhotoUpload = async function(event, mode) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const compressed = await compressImageToBase64(file, 220, 0.72);
-        if (mode === 'reg') {
-          regPhotoData = compressed;
-          document.getElementById('reg-photo-preview').innerHTML = `<img src="${compressed}" alt="Preview" class="w-full h-full object-cover" />`;
-        } else {
-          dashPhotoData = compressed;
-          document.getElementById('dash-photo-preview').innerHTML = `<img src="${compressed}" alt="Preview" class="w-full h-full object-cover" />`;
-        }
-      } catch (e) {
-        showToast(t('toastPhotoError'), 'error');
-      }
-    };
-
-    window.clearPhoto = function(mode) {
-      if (mode === 'reg') {
-        regPhotoData = '';
-        document.getElementById('reg-photo-input').value = '';
-        document.getElementById('reg-photo-preview').innerHTML = `<i class="fa-solid fa-camera"></i>`;
-      } else {
-        dashPhotoData = '';
-        document.getElementById('dash-photo-input').value = '';
-        const initials = currentUser ? getInitials(currentUser.name) : '<i class="fa-solid fa-user"></i>';
-        document.getElementById('dash-photo-preview').innerHTML = `<span>${initials}</span>`;
-      }
-    };
-
-    // ==================== LANGUAGE SWITCHER ====================
-    window.setLanguage = function(lang) {
-      currentLang = lang;
-      localStorage.setItem('roktify_lang', lang);
-      applyTranslations();
-      renderAll();
-    };
-
-    function applyTranslations() {
-      const btnBn = document.getElementById('lang-btn-bn');
-      const btnEn = document.getElementById('lang-btn-en');
-      if (currentLang === 'bn') {
-        btnBn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-crimson-600 shadow-sm transition';
-        btnEn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
-        document.documentElement.lang = 'bn';
-      } else {
-        btnEn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-crimson-600 shadow-sm transition';
-        btnBn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
-        document.documentElement.lang = 'en';
-      }
-
-      document.getElementById('header-subtitle').textContent = t('headerSubtitle');
-      document.getElementById('hero-title').innerHTML = t('heroTitle');
-      document.getElementById('hero-desc').innerHTML = t('heroDesc');
-      document.getElementById('awareness-desc').innerHTML = t('awarenessDesc');
-      document.getElementById('demo-login-note').innerHTML = t('demoLoginNote');
-      document.getElementById('emergency-note').innerHTML = t('emergencyNote');
-      document.getElementById('filter-search').placeholder = t('filterSearchPlaceholder');
-      document.getElementById('stat-helpline-count').textContent = currentLang === 'bn' ? '১০+' : '10+';
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
-      });
-    }
-
-    // ==================== CONGRATS MODAL ====================
-    function showCongratsModal(donor) {
-      const wrap = document.getElementById('congrats-avatar-wrap');
-      if (donor.photo) {
-        wrap.innerHTML = `<img src="${donor.photo}" alt="${donor.name}" class="w-full h-full object-cover" />`;
-      } else {
-        wrap.innerHTML = `<span class="text-xl font-bold">${getInitials(donor.name)}</span>`;
-      }
-      document.getElementById('congrats-donor-name').textContent = donor.name;
-      document.getElementById('congrats-donor-blood').textContent = `${donor.bloodGroup} • ${donor.union}`;
-      const modal = document.getElementById('congrats-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    window.closeCongratsModal = function() {
-      const modal = document.getElementById('congrats-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    // ==================== FIREBASE INITIALIZATION ====================
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          throw new Error('No Firebase config provided, using localStorage fallback.');
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        const auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const user = auth.currentUser;
-        if (!user) return;
-        firebaseReady = true;
-
-        const donorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'donors');
-        onSnapshot(donorsCol, (snapshot) => {
-          const remoteDonors = [];
-          snapshot.forEach(d => remoteDonors.push({ id: d.id, ...d.data() }));
-          if (remoteDonors.length > 0) {
-            donors = remoteDonors;
-            saveLocalDonors(donors);
-          } else {
-            SAMPLE_DONORS.forEach(d => {
-              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', d.id), d).catch(() => {});
-            });
-          }
-          renderAll();
-        }, (err) => {
-          console.warn('Firestore snapshot warning:', err);
-        });
-      } catch (e) {
-        console.log('Running with localStorage fallback:', e.message);
-        renderAll();
-      }
-    }
-
-    // ==================== TOAST NOTIFICATION ====================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const colors = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-crimson-600 text-white' : 'bg-slate-800 text-white';
-      const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
-      const toast = document.createElement('div');
-      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
-      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateX(20px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    // ==================== NAVIGATION ====================
-    window.switchTab = function(tabName) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.className = btn.dataset.tab === tabName
-          ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-crimson-600 bg-crimson-50 transition'
-          : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      removeAvatarBtn?.addEventListener("click", () => {
+        currentAvatarDataUrl = "";
+        if (avatarInput) avatarInput.value = "";
+        applyAvatar("");
       });
 
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        btn.className = btn.dataset.tab === tabName
-          ? 'mobile-nav-btn flex flex-col items-center gap-0.5 text-crimson-600 px-3 py-1'
-          : 'mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-500 px-3 py-1';
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.quickSearchGroup = function(group) {
-      document.getElementById('filter-blood').value = group;
-      document.getElementById('filter-status').value = 'all';
-      switchTab('donors');
-      renderDonors();
-    };
-
-    window.resetFilters = function() {
-      document.getElementById('filter-blood').value = '';
-      document.getElementById('filter-union').value = '';
-      document.getElementById('filter-status').value = 'all';
-      document.getElementById('filter-search').value = '';
-      renderDonors();
-    };
-
-    window.showAuthMode = function(mode) {
-      const loginForm = document.getElementById('form-login');
-      const regForm = document.getElementById('form-register');
-      const btnLogin = document.getElementById('btn-show-login');
-      const btnReg = document.getElementById('btn-show-register');
-
-      if (mode === 'register') {
-        loginForm.classList.add('hidden');
-        regForm.classList.remove('hidden');
-        btnReg.className = 'py-4 text-sm sm:text-base font-bold text-crimson-600 border-b-2 border-crimson-600 bg-white transition';
-        btnLogin.className = 'py-4 text-sm sm:text-base font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-800 transition';
-      } else {
-        regForm.classList.add('hidden');
-        loginForm.classList.remove('hidden');
-        btnLogin.className = 'py-4 text-sm sm:text-base font-bold text-crimson-600 border-b-2 border-crimson-600 bg-white transition';
-        btnReg.className = 'py-4 text-sm sm:text-base font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-800 transition';
-      }
-    };
-
-    window.toggleLastDateInput = function(checkbox, inputId) {
-      const input = document.getElementById(inputId);
-      input.disabled = checkbox.checked;
-      if (checkbox.checked) input.value = '';
-    };
-
-    // ==================== RENDER FUNCTIONS ====================
-    function renderStats() {
-      const total = donors.length;
-      const eligible = donors.filter(d => calculateDonationElapsed(d.lastDonationDate).isEligible).length;
-      document.getElementById('stat-total-donors').textContent = formatNum(total);
-      document.getElementById('stat-eligible-donors').textContent = formatNum(eligible);
-    }
-
-    function renderHeritage() {
-      const grid = document.getElementById('heritage-grid');
-      grid.innerHTML = HERITAGE_DATA.map(item => `
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <div class="h-44 bg-gradient-to-br ${item.bg} flex items-center justify-center text-white relative">
-            <i class="fa-solid ${item.icon} text-6xl opacity-85"></i>
-            <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-sm text-xs font-medium">${currentLang === 'bn' ? item.loc_bn : item.loc_en}</span>
-          </div>
-          <div class="p-6 flex-1 space-y-2">
-            <h3 class="text-xl font-bold text-slate-900">${currentLang === 'bn' ? item.title_bn : item.title_en}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${currentLang === 'bn' ? item.desc_bn : item.desc_en}</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.renderDonors = function() {
-      const bloodFilter = document.getElementById('filter-blood').value;
-      const unionFilter = document.getElementById('filter-union').value;
-      const statusFilter = document.getElementById('filter-status').value;
-      const searchFilter = document.getElementById('filter-search').value.trim().toLowerCase();
-
-      const filtered = donors.filter(donor => {
-        const info = calculateDonationElapsed(donor.lastDonationDate);
-        if (bloodFilter && donor.bloodGroup !== bloodFilter) return false;
-        if (unionFilter && donor.union !== unionFilter) return false;
-        if (statusFilter === 'eligible' && !info.isEligible) return false;
-        if (statusFilter === 'waiting' && info.isEligible) return false;
-        if (searchFilter) {
-          const hay = `${donor.name} ${donor.address} ${donor.union} ${donor.phone}`.toLowerCase();
-          if (!hay.includes(searchFilter)) return false;
-        }
+      async function saveProfileChanges(payload) {
+        // আপনার আসল API / Firebase / Supabase save logic এখানে বসান
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         return true;
+      }
+
+      profileForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (saveBtn) saveBtn.disabled = true;
+
+        const payload = {
+          union: document.getElementById("union-select")?.value || "",
+          phone: document.getElementById("phone-input")?.value.trim() || "",
+          address: document.getElementById("address-input")?.value.trim() || "",
+          neverDonated: Boolean(neverDonatedCheckbox?.checked),
+          lastDonation: neverDonatedCheckbox?.checked ? "" : (lastDonationInput?.value || ""),
+          avatar: currentAvatarDataUrl,
+        };
+
+        try {
+          const ok = await saveProfileChanges(payload);
+          if (!ok) return;
+
+          const phoneDisplay = document.getElementById("profile-phone-display");
+          const unionDisplay = document.getElementById("union-display");
+          const donationDisplay = document.getElementById("last-donation-display");
+
+          if (phoneDisplay && payload.phone) phoneDisplay.textContent = payload.phone;
+          if (unionDisplay && payload.union) unionDisplay.textContent = payload.union;
+          if (donationDisplay) {
+            donationDisplay.textContent = payload.neverDonated
+              ? "কখনো রক্ত দিইনি"
+              : (formatDisplayDate(payload.lastDonation) || donationDisplay.textContent);
+          }
+
+          closeEditCard();
+          showToast("পরিবর্তন সংরক্ষণ করা হয়েছে এবং এডিট সেকশন বন্ধ করা হয়েছে।");
+        } catch (err) {
+          console.error(err);
+          showToast("সংরক্ষণ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।", true);
+        } finally {
+          if (saveBtn) saveBtn.disabled = false;
+        }
       });
 
-      document.getElementById('donor-result-count').textContent =
-        currentLang === 'bn'
-          ? `মোট ${formatNum(filtered.length)} জন রক্তদাতা পাওয়া গেছে`
-          : `Showing ${filtered.length} blood donor(s)`;
-
-      const grid = document.getElementById('donors-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-            <i class="fa-solid fa-droplet-slash text-4xl text-slate-300"></i>
-            <p class="font-bold text-slate-700">${t('noDonorsTitle')}</p>
-            <p class="text-sm text-slate-500">${t('noDonorsSub')}</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(d => {
-        const info = calculateDonationElapsed(d.lastDonationDate);
-        const badgeClass = info.isEligible
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : 'bg-amber-50 text-amber-700 border-amber-200';
-        const badgeText = info.isEligible
-          ? t('eligibleBadge')
-          : (currentLang === 'bn' ? `আরো ${formatNum(info.daysLeft)} দিন বাকি` : `${info.daysLeft} days remaining`);
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  ${renderAvatarHTML(d, 'w-12 h-12', 'text-sm')}
-                  <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <h3 class="font-bold text-slate-900 text-base leading-snug">${d.name}</h3>
-                      <span class="px-2 py-0.5 rounded-md bg-crimson-50 text-crimson-700 border border-crimson-200 text-xs font-bold">${d.bloodGroup}</span>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 mt-0.5">
-                      <i class="fa-solid fa-location-dot text-crimson-500"></i> ${d.union}
-                    </span>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeClass} shrink-0">
-                  ${badgeText}
-                </span>
-              </div>
-
-              <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl space-y-1.5 border border-slate-100">
-                <p><i class="fa-solid fa-map-pin w-4 text-slate-400"></i> ${d.address}</p>
-                <p><i class="fa-solid fa-calendar-day w-4 text-slate-400"></i> ${t('lastDonationLabel')} <strong>${formatDate(d.lastDonationDate)}</strong></p>
-                <p class="${info.isEligible ? 'text-emerald-700' : 'text-amber-700'} font-semibold">
-                  <i class="fa-solid fa-clock-rotate-left w-4"></i> ${info.text}
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <span class="text-sm font-bold text-slate-800 tracking-wide">${d.phone}</span>
-              <a href="tel:${d.phone}" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-                <i class="fa-solid fa-phone"></i> ${t('callBtn')}
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    };
-
-    function renderHelplines() {
-      const grid = document.getElementById('helplines-grid');
-      grid.innerHTML = HELPLINES.map(h => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-2xl ${h.color} flex items-center justify-center text-xl shrink-0">
-              <i class="fa-solid ${h.icon}"></i>
-            </div>
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${currentLang === 'bn' ? h.cat_bn : h.cat_en}</span>
-              <h3 class="font-bold text-slate-900 text-base">${currentLang === 'bn' ? h.title_bn : h.title_en}</h3>
-              <p class="text-xs text-slate-500 mt-0.5">${currentLang === 'bn' ? h.desc_bn : h.desc_en}</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-            <span class="font-bold text-slate-800 text-sm">${h.number}</span>
-            <a href="tel:${h.number.replace(/[^0-9]/g, '')}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-crimson-600 text-white text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-phone"></i> ${t('callBtn')}
-            </a>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function updateAuthUI() {
-      const headerBtn = document.getElementById('header-auth-btn');
-      const formsContainer = document.getElementById('auth-forms-container');
-      const dashboard = document.getElementById('donor-dashboard');
-
-      if (currentUser) {
-        headerBtn.innerHTML = `<i class="fa-solid fa-user-check"></i><span class="hidden sm:inline">${currentUser.name.split(' ')[0]}</span>`;
-        formsContainer.classList.add('hidden');
-        dashboard.classList.remove('hidden');
-
-        const info = calculateDonationElapsed(currentUser.lastDonationDate);
-        const dashAvatar = document.getElementById('dash-avatar-wrap');
-        if (currentUser.photo) {
-          dashAvatar.innerHTML = `<img src="${currentUser.photo}" alt="${currentUser.name}" class="w-full h-full object-cover" />`;
-        } else {
-          dashAvatar.innerHTML = `<span>${currentUser.bloodGroup}</span>`;
-        }
-
-        document.getElementById('dash-name').textContent = currentUser.name;
-        document.getElementById('dash-phone').textContent = currentUser.phone;
-        document.getElementById('dash-elapsed-text').textContent = info.text;
-        document.getElementById('dash-last-date-display').textContent = `${t('datePrefix')} ${formatDate(currentUser.lastDonationDate)}`;
-
-        const box = document.getElementById('dash-status-box');
-        const badge = document.getElementById('dash-status-badge');
-        if (info.isEligible) {
-          box.className = 'p-4 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white self-start sm:self-center';
-          badge.textContent = t('eligibleBadge');
-        } else {
-          box.className = 'p-4 rounded-2xl border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white self-start sm:self-center';
-          badge.textContent = currentLang === 'bn' ? `আরো ${formatNum(info.daysLeft)} দিন বাকি` : `${info.daysLeft} days remaining`;
-        }
-
-        dashPhotoData = currentUser.photo || '';
-        const dashPreview = document.getElementById('dash-photo-preview');
-        dashPreview.innerHTML = dashPhotoData
-          ? `<img src="${dashPhotoData}" alt="Preview" class="w-full h-full object-cover" />`
-          : `<span>${getInitials(currentUser.name)}</span>`;
-
-        document.getElementById('dash-edit-union').value = currentUser.union;
-        document.getElementById('dash-edit-phone').value = currentUser.phone;
-        document.getElementById('dash-edit-address').value = currentUser.address;
-        const neverCheck = document.getElementById('dash-never-donated');
-        const dateInput = document.getElementById('dash-edit-last-date');
-        if (!currentUser.lastDonationDate) {
-          neverCheck.checked = true;
-          dateInput.disabled = true;
-          dateInput.value = '';
-        } else {
-          neverCheck.checked = false;
-          dateInput.disabled = false;
-          dateInput.value = currentUser.lastDonationDate;
-        }
-      } else {
-        headerBtn.innerHTML = `<i class="fa-solid fa-user-plus"></i><span class="hidden sm:inline">${t('authBtnDesktop')}</span><span class="sm:hidden">${t('authBtnMobile')}</span>`;
-        formsContainer.classList.remove('hidden');
-        dashboard.classList.add('hidden');
-      }
-    }
-
-    function renderAll() {
-      renderStats();
-      renderDonors();
-      renderHeritage();
-      renderHelplines();
-      updateAuthUI();
-    }
-
-    // ==================== AUTH HANDLERS ====================
-    window.handleLogin = function(e) {
-      e.preventDefault();
-      const phone = document.getElementById('login-phone').value.trim();
-      const password = document.getElementById('login-password').value;
-
-      const user = donors.find(d => d.phone === phone && d.password === password);
-      if (user) {
-        currentUser = user;
-        updateAuthUI();
-        showToast(t('toastLoginSuccess'));
-      } else {
-        showToast(t('toastLoginError'), 'error');
-      }
-    };
-
-    window.handleRegister = async function(e) {
-      e.preventDefault();
-      const phone = document.getElementById('reg-phone').value.trim();
-      if (donors.some(d => d.phone === phone)) {
-        showToast(t('toastPhoneExists'), 'error');
-        return;
-      }
-
-      const neverDonated = document.getElementById('reg-never-donated').checked;
-      const newDonor = {
-        id: 'donor_' + Date.now(),
-        name: document.getElementById('reg-name').value.trim(),
-        bloodGroup: document.getElementById('reg-blood').value,
-        phone,
-        password: document.getElementById('reg-password').value,
-        union: document.getElementById('reg-union').value,
-        address: document.getElementById('reg-address').value.trim(),
-        lastDonationDate: neverDonated ? '' : document.getElementById('reg-last-date').value,
-        photo: regPhotoData || ''
-      };
-
-      donors.unshift(newDonor);
-      saveLocalDonors(donors);
-      currentUser = newDonor;
-
-      if (firebaseReady && db) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', newDonor.id), newDonor);
-        } catch (err) {
-          console.warn('Firestore save failed, kept in localStorage:', err);
-        }
-      }
-
-      renderAll();
-      e.target.reset();
-      clearPhoto('reg');
-      showToast(t('toastRegSuccess'));
-      showCongratsModal(newDonor);
-    };
-
-    window.handleUpdateProfile = async function(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-
-      const neverDonated = document.getElementById('dash-never-donated').checked;
-      const updated = {
-        ...currentUser,
-        union: document.getElementById('dash-edit-union').value,
-        phone: document.getElementById('dash-edit-phone').value.trim(),
-        address: document.getElementById('dash-edit-address').value.trim(),
-        lastDonationDate: neverDonated ? '' : document.getElementById('dash-edit-last-date').value,
-        photo: dashPhotoData || ''
-      };
-
-      donors = donors.map(d => d.id === currentUser.id ? updated : d);
-      saveLocalDonors(donors);
-      currentUser = updated;
-
-      if (firebaseReady && db) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', updated.id), updated);
-        } catch (err) {
-          console.warn('Firestore update failed:', err);
-        }
-      }
-
-      renderAll();
-      showToast(t('toastUpdateSuccess'));
-    };
-
-    window.handleLogout = function() {
-      currentUser = null;
-      updateAuthUI();
-      showToast(t('toastLogout'), 'info');
-    };
-
-    // ==================== INITIAL BOOT ====================
-    applyTranslations();
-    renderAll();
-    initFirebase();
+      hydrateFromStorage();
+    })();
   </script>
 </body>
 </html>
